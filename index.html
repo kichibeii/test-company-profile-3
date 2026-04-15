@@ -1,0 +1,1482 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lex Master Academy — PKPA Peradi Resmi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue: #4152A3;
+      --blue-dark: #2e3a7a;
+      --blue-light: #5a6bbf;
+      --yellow: #F8C826;
+      --yellow-dark: #d4a81e;
+      --white: #ffffff;
+      --gray-50: #f9fafb;
+      --gray-100: #f3f4f6;
+      --gray-200: #e5e7eb;
+      --gray-600: #4b5563;
+      --gray-700: #374151;
+      --gray-900: #111827;
+      --radius: 12px;
+      --shadow: 0 4px 20px rgba(0,0,0,0.12);
+      --shadow-lg: 0 10px 40px rgba(0,0,0,0.18);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--gray-900);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── URGENCY BAR ── */
+    #urgency-bar {
+      background: var(--yellow);
+      color: var(--gray-900);
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      letter-spacing: 0.02em;
+      transition: transform 0.3s;
+    }
+    #urgency-bar span { color: var(--blue-dark); }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed;
+      top: 40px; left: 0; right: 0;
+      z-index: 999;
+      background: rgba(20, 28, 72, 0.97);
+      backdrop-filter: blur(12px);
+      padding: 0 24px;
+      transition: top 0.3s;
+    }
+    nav.bar-hidden { top: 0; }
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .nav-logo {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--white);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--yellow); }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--yellow); }
+    .nav-cta {
+      background: var(--yellow);
+      color: var(--gray-900);
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.875rem;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .nav-cta:hover { background: var(--yellow-dark); transform: translateY(-1px); }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+    .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    /* Mobile drawer */
+    .mobile-overlay {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 1100;
+    }
+    .mobile-overlay.open { display: block; }
+    .mobile-drawer {
+      position: fixed;
+      top: 0; right: -100%;
+      width: 280px; height: 100%;
+      background: var(--blue-dark);
+      z-index: 1200;
+      padding: 80px 32px 32px;
+      transition: right 0.3s ease;
+    }
+    .mobile-drawer.open { right: 0; }
+    .mobile-drawer a {
+      display: block;
+      color: var(--white);
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      transition: color 0.2s;
+    }
+    .mobile-drawer a:hover { color: var(--yellow); }
+    .mobile-drawer .drawer-cta {
+      margin-top: 24px;
+      background: var(--yellow);
+      color: var(--gray-900);
+      text-align: center;
+      border-radius: 8px;
+      padding: 14px;
+      border-bottom: none;
+      font-weight: 700;
+    }
+    .drawer-close {
+      position: absolute;
+      top: 20px; right: 20px;
+      background: none; border: none;
+      color: var(--white);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f1540 0%, #1e2d6e 50%, #4152A3 100%);
+      display: flex;
+      align-items: center;
+      padding: 140px 24px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute;
+      top: -20%; right: -10%;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(248,200,38,0.12) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    #hero::after {
+      content: '';
+      position: absolute;
+      bottom: -10%; left: -5%;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(65,82,163,0.4) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 60px;
+      align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(248,200,38,0.15);
+      border: 1px solid rgba(248,200,38,0.4);
+      color: var(--yellow);
+      padding: 8px 16px;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .hero-badge::before { content: '⚖️'; }
+    .hero-title {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+    .hero-title .accent { color: var(--yellow); }
+    .hero-desc {
+      color: rgba(255,255,255,0.75);
+      font-size: 1.05rem;
+      margin-bottom: 36px;
+      max-width: 500px;
+    }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--yellow);
+      color: var(--gray-900);
+      padding: 16px 32px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: all 0.2s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--yellow-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(248,200,38,0.4); }
+    .btn-outline {
+      border: 2px solid rgba(255,255,255,0.4);
+      color: var(--white);
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.2s;
+      display: inline-block;
+    }
+    .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.1); }
+
+    /* Countdown card */
+    .hero-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 20px;
+      padding: 36px;
+      backdrop-filter: blur(16px);
+      text-align: center;
+    }
+    .hero-card h3 {
+      color: rgba(255,255,255,0.7);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 8px;
+    }
+    .hero-card .batch-label {
+      color: var(--yellow);
+      font-weight: 800;
+      font-size: 1.1rem;
+      margin-bottom: 24px;
+    }
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .countdown-item {
+      background: rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 14px 8px;
+    }
+    .countdown-item .num {
+      display: block;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--yellow);
+      line-height: 1;
+    }
+    .countdown-item .lbl {
+      display: block;
+      font-size: 0.65rem;
+      color: rgba(255,255,255,0.6);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-top: 4px;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .stat-mini {
+      background: rgba(255,255,255,0.06);
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+    }
+    .stat-mini .val {
+      display: block;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--yellow);
+    }
+    .stat-mini .key {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.6);
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 80px 24px; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-tag {
+      display: inline-block;
+      background: rgba(65,82,163,0.1);
+      color: var(--blue);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      font-weight: 800;
+      color: var(--gray-900);
+      margin-bottom: 12px;
+    }
+    .section-title .accent { color: var(--blue); }
+    .section-sub {
+      color: var(--gray-600);
+      font-size: 1rem;
+      margin-bottom: 48px;
+    }
+
+    /* ── WHY ── */
+    #why { background: var(--gray-50); }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .why-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .why-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--yellow);
+      transform: scaleX(0);
+      transition: transform 0.3s;
+    }
+    .why-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .why-card:hover::after { transform: scaleX(1); }
+    .why-icon {
+      width: 52px; height: 52px;
+      background: rgba(65,82,163,0.1);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 16px;
+    }
+    .why-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--gray-900);
+      margin-bottom: 8px;
+    }
+    .why-card p {
+      font-size: 0.875rem;
+      color: var(--gray-600);
+      line-height: 1.6;
+    }
+
+    /* ── CURRICULUM ── */
+    #curriculum { background: var(--white); }
+    .curriculum-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .curriculum-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px 20px;
+      border: 1.5px solid var(--gray-200);
+      border-radius: 10px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .curriculum-item:hover { border-color: var(--blue); background: rgba(65,82,163,0.03); }
+    .curriculum-num {
+      min-width: 28px; height: 28px;
+      background: var(--blue);
+      color: var(--white);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .curriculum-text {
+      flex: 1;
+      font-size: 0.875rem;
+      color: var(--gray-700);
+      font-weight: 500;
+      line-height: 1.4;
+    }
+    .badge-new {
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--gray-900);
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 100px;
+      margin-left: 8px;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    /* ── INSTRUCTORS ── */
+    #instructors { background: var(--gray-50); }
+    .instructors-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .instructor-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 24px 16px;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .instructor-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .instructor-avatar {
+      width: 60px; height: 60px;
+      background: linear-gradient(135deg, var(--blue) 0%, var(--blue-light) 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--white);
+      margin: 0 auto 12px;
+    }
+    .instructor-name {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--gray-900);
+      line-height: 1.3;
+    }
+
+    /* ── SCHEDULE ── */
+    #schedule { background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue) 100%); }
+    #schedule .section-tag { background: rgba(248,200,38,0.2); color: var(--yellow); }
+    #schedule .section-title { color: var(--white); }
+    #schedule .section-sub { color: rgba(255,255,255,0.7); }
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .schedule-card {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: var(--radius);
+      padding: 32px 24px;
+      backdrop-filter: blur(8px);
+    }
+    .schedule-icon { font-size: 2rem; margin-bottom: 16px; }
+    .schedule-card h3 {
+      color: var(--yellow);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 8px;
+    }
+    .schedule-card p {
+      color: var(--white);
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+    .schedule-card small {
+      display: block;
+      color: rgba(255,255,255,0.6);
+      font-size: 0.82rem;
+      margin-top: 6px;
+    }
+
+    /* ── TESTIMONIALS ── */
+    #testimonials { background: var(--white); }
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .testi-card {
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 32px;
+      position: relative;
+    }
+    .testi-card::before {
+      content: '"';
+      position: absolute;
+      top: 20px; left: 24px;
+      font-size: 4rem;
+      color: var(--yellow);
+      line-height: 1;
+      font-family: Georgia, serif;
+    }
+    .testi-stars {
+      color: var(--yellow);
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+      margin-top: 36px;
+    }
+    .testi-text {
+      font-size: 0.9rem;
+      color: var(--gray-600);
+      line-height: 1.7;
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+    .testi-author { display: flex; align-items: center; gap: 12px; }
+    .testi-avatar {
+      width: 44px; height: 44px;
+      background: linear-gradient(135deg, var(--blue) 0%, var(--blue-light) 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+    .testi-author-name { font-weight: 700; font-size: 0.875rem; color: var(--gray-900); }
+    .testi-author-role { font-size: 0.75rem; color: var(--gray-600); }
+
+    /* ── FEE ── */
+    #fee { background: var(--gray-50); }
+    .fee-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .fee-card {
+      background: var(--white);
+      border: 2px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      text-align: center;
+      transition: all 0.3s;
+      position: relative;
+    }
+    .fee-card.featured {
+      border-color: var(--blue);
+      transform: scale(1.03);
+      box-shadow: var(--shadow-lg);
+    }
+    .fee-card.featured::before {
+      content: 'Paling Populer';
+      position: absolute;
+      top: -14px; left: 50%; transform: translateX(-50%);
+      background: var(--blue);
+      color: var(--white);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 16px;
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+    .fee-card:hover:not(.featured) { border-color: var(--blue); box-shadow: var(--shadow); }
+    .fee-card-icon { font-size: 2rem; margin-bottom: 16px; }
+    .fee-card-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gray-600);
+      margin-bottom: 12px;
+    }
+    .fee-price {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--blue);
+      margin-bottom: 8px;
+    }
+    .fee-price-note { font-size: 0.8rem; color: var(--gray-600); margin-bottom: 20px; }
+    .promo-badge {
+      display: inline-block;
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      color: #92400e;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 8px;
+      margin-top: 8px;
+    }
+    .fee-divider { height: 1px; background: var(--gray-200); margin: 20px 0; }
+    .fee-perks { list-style: none; text-align: left; }
+    .fee-perks li {
+      font-size: 0.85rem;
+      color: var(--gray-600);
+      padding: 6px 0;
+      padding-left: 24px;
+      position: relative;
+    }
+    .fee-perks li::before { content: '✓'; position: absolute; left: 0; color: #22c55e; font-weight: 700; }
+
+    /* ── FAQ ── */
+    #faq { background: var(--white); }
+    .faq-list { max-width: 720px; margin: 0 auto; }
+    .faq-item {
+      border: 1.5px solid var(--gray-200);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .faq-item.open { border-color: var(--blue); }
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      text-align: left;
+      padding: 20px 24px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--gray-900);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      transition: background 0.2s;
+    }
+    .faq-q:hover { background: var(--gray-50); }
+    .faq-item.open .faq-q { color: var(--blue); }
+    .faq-icon {
+      min-width: 24px; height: 24px;
+      background: var(--gray-100);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--gray-600);
+      transition: all 0.3s;
+      flex-shrink: 0;
+    }
+    .faq-item.open .faq-icon { background: var(--blue); color: var(--white); transform: rotate(45deg); }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+    .faq-a-inner {
+      padding: 0 24px 20px;
+      font-size: 0.9rem;
+      color: var(--gray-600);
+      line-height: 1.7;
+    }
+
+    /* ── REGISTRATION ── */
+    #registration {
+      background: linear-gradient(135deg, #0f1540 0%, #1e2d6e 50%, var(--blue) 100%);
+      padding: 80px 24px;
+    }
+    #registration .section-tag { background: rgba(248,200,38,0.2); color: var(--yellow); }
+    #registration .section-title { color: var(--white); }
+    #registration .section-sub { color: rgba(255,255,255,0.7); }
+    .reg-inner { max-width: 640px; margin: 0 auto; }
+    .form-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 20px;
+      padding: 40px;
+      backdrop-filter: blur(16px);
+    }
+    .form-group { margin-bottom: 20px; }
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 8px;
+    }
+    .form-control {
+      width: 100%;
+      background: rgba(255,255,255,0.1);
+      border: 1.5px solid rgba(255,255,255,0.2);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.9rem;
+      color: var(--white);
+      transition: border-color 0.2s, background 0.2s;
+      outline: none;
+    }
+    .form-control::placeholder { color: rgba(255,255,255,0.4); }
+    .form-control:focus { border-color: var(--yellow); background: rgba(255,255,255,0.15); }
+    .form-control option { background: var(--blue-dark); color: var(--white); }
+    .error-msg { font-size: 0.78rem; color: #f87171; margin-top: 6px; display: none; }
+    .price-preview {
+      background: rgba(248,200,38,0.15);
+      border: 1px solid rgba(248,200,38,0.4);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      display: none;
+    }
+    .price-preview h4 {
+      color: var(--yellow);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.8);
+      padding: 4px 0;
+    }
+    .price-row.total {
+      border-top: 1px solid rgba(255,255,255,0.15);
+      margin-top: 8px;
+      padding-top: 10px;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .price-row.total span:last-child { color: var(--yellow); font-size: 1rem; }
+    .btn-submit {
+      width: 100%;
+      background: var(--yellow);
+      color: var(--gray-900);
+      padding: 16px;
+      border: none;
+      border-radius: 10px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-submit:hover { background: var(--yellow-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(248,200,38,0.4); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0a0f2e;
+      color: rgba(255,255,255,0.7);
+      padding: 60px 24px 32px;
+    }
+    .footer-inner { max-width: 1100px; margin: 0 auto; }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+    .footer-brand p {
+      font-size: 0.875rem;
+      line-height: 1.7;
+      margin-top: 12px;
+      max-width: 280px;
+    }
+    .footer-logo { font-size: 1.3rem; font-weight: 800; color: var(--white); }
+    .footer-logo span { color: var(--yellow); }
+    .footer-col h4 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--white);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; font-size: 0.875rem; }
+    .footer-col ul li a { color: rgba(255,255,255,0.6); text-decoration: none; transition: color 0.2s; }
+    .footer-col ul li a:hover { color: var(--yellow); }
+    .footer-social { display: flex; gap: 12px; margin-top: 20px; }
+    .social-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: var(--white);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .social-btn:hover { background: rgba(248,200,38,0.2); border-color: var(--yellow); color: var(--yellow); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-bottom p { font-size: 0.8rem; }
+
+    /* ── ANIMATIONS ── */
+    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    .fade-in-delay-1 { transition-delay: 0.1s; }
+    .fade-in-delay-2 { transition-delay: 0.2s; }
+    .fade-in-delay-3 { transition-delay: 0.3s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      #urgency-bar { font-size: 0.75rem; padding: 8px 12px; }
+      nav { top: 36px; }
+      nav.bar-hidden { top: 0; }
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+      .hero-card { order: -1; }
+      .countdown-grid { gap: 8px; }
+      .why-grid { grid-template-columns: 1fr; }
+      .curriculum-grid { grid-template-columns: 1fr; }
+      .instructors-grid { grid-template-columns: repeat(2, 1fr); }
+      .schedule-grid { grid-template-columns: 1fr; gap: 16px; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .fee-grid { grid-template-columns: 1fr; }
+      .fee-card.featured { transform: none; }
+      .footer-top { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .form-card { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- URGENCY BAR -->
+<div id="urgency-bar">
+  🔥 <strong>PROMO EARLY BIRD:</strong> 20 Pendaftar Pertama Hemat <span>50%</span> Biaya Pendaftaran — Daftar Sekarang Sebelum Kuota Habis!
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">Lex<span>Master</span> Academy</a>
+    <ul class="nav-links">
+      <li><a href="#why">Keunggulan</a></li>
+      <li><a href="#curriculum">Kurikulum</a></li>
+      <li><a href="#instructors">Pengajar</a></li>
+      <li><a href="#fee">Biaya</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a href="#registration" class="nav-cta">Daftar Sekarang</a>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE DRAWER -->
+<div class="mobile-overlay" id="overlay"></div>
+<div class="mobile-drawer" id="drawer">
+  <button class="drawer-close" id="drawerClose">✕</button>
+  <a href="#why" class="drawer-link">Keunggulan</a>
+  <a href="#curriculum" class="drawer-link">Kurikulum</a>
+  <a href="#instructors" class="drawer-link">Pengajar</a>
+  <a href="#schedule" class="drawer-link">Jadwal</a>
+  <a href="#fee" class="drawer-link">Biaya</a>
+  <a href="#faq" class="drawer-link">FAQ</a>
+  <a href="#registration" class="drawer-cta drawer-link">Daftar Sekarang →</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-badge">PKPA Resmi Peradi</div>
+      <h1 class="hero-title">
+        Raih Gelar <span class="accent">Advokat Tersumpah</span> Bersama Praktisi Terbaik
+      </h1>
+      <p class="hero-desc">
+        Pendidikan Khusus Profesi Advokat (PKPA) berbasis online, kurikulum komprehensif, dibimbing 22 praktisi hukum berpengalaman. Satu langkah menuju karier advokat impianmu.
+      </p>
+      <div class="hero-actions">
+        <a href="#registration" class="btn-primary">Daftar Sekarang →</a>
+        <a href="#curriculum" class="btn-outline">Lihat Kurikulum</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h3>Batch Berikutnya Dimulai</h3>
+      <div class="batch-label">25 Mei 2025 — 23 April 2026</div>
+      <div class="countdown-grid">
+        <div class="countdown-item"><span class="num" id="days">00</span><span class="lbl">Hari</span></div>
+        <div class="countdown-item"><span class="num" id="hours">00</span><span class="lbl">Jam</span></div>
+        <div class="countdown-item"><span class="num" id="minutes">00</span><span class="lbl">Menit</span></div>
+        <div class="countdown-item"><span class="num" id="seconds">00</span><span class="lbl">Detik</span></div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-mini"><span class="val">22</span><span class="key">Pengajar</span></div>
+        <div class="stat-mini"><span class="val">25</span><span class="key">Mata Ajar</span></div>
+        <div class="stat-mini"><span class="val">100%</span><span class="key">Peradi</span></div>
+        <div class="stat-mini"><span class="val">Online</span><span class="key">Zoom Live</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why">
+  <div class="section-inner">
+    <div class="section-tag">Mengapa Lex Master</div>
+    <h2 class="section-title">6 Alasan Memilih <span class="accent">Lex Master Academy</span></h2>
+    <p class="section-sub">Program PKPA yang dirancang untuk keberhasilan kariermu sebagai advokat.</p>
+    <div class="why-grid">
+      <div class="why-card fade-in">
+        <div class="why-icon">💻</div>
+        <h3>100% Full Online</h3>
+        <p>Ikuti seluruh program dari mana saja tanpa harus hadir fisik. Fleksibel dan efisien.</p>
+      </div>
+      <div class="why-card fade-in fade-in-delay-1">
+        <div class="why-icon">🌍</div>
+        <h3>Akses dari Manapun</h3>
+        <p>Rekaman tersedia setelah sesi live. Belajar sesuai jadwal dan ritme belajarmu.</p>
+      </div>
+      <div class="why-card fade-in fade-in-delay-2">
+        <div class="why-icon">⚖️</div>
+        <h3>Pembicara Case-Based</h3>
+        <p>Pengajar adalah praktisi aktif yang mengajar dengan studi kasus nyata dari lapangan.</p>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-icon">📚</div>
+        <h3>Materi Simple Yet Impactful</h3>
+        <p>Konten didesain padat, terstruktur, dan langsung applicable untuk ujian advokat.</p>
+      </div>
+      <div class="why-card fade-in fade-in-delay-1">
+        <div class="why-icon">🤝</div>
+        <h3>Jejaring Lawyer Terkemuka</h3>
+        <p>Bangun koneksi profesional dengan alumni dan pengajar dari kantor hukum ternama.</p>
+      </div>
+      <div class="why-card fade-in fade-in-delay-2">
+        <div class="why-icon">🎁</div>
+        <h3>Personal Gift</h3>
+        <p>Setiap peserta mendapat paket perlengkapan eksklusif sebagai hadiah personal dari kami.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CURRICULUM -->
+<section id="curriculum">
+  <div class="section-inner">
+    <div class="section-tag">Kurikulum</div>
+    <h2 class="section-title">25 Mata Ajar <span class="accent">Komprehensif</span></h2>
+    <p class="section-sub">Kurikulum lengkap sesuai standar Peradi, mencakup seluruh bidang hukum acara.</p>
+    <div class="curriculum-grid">
+      <div class="curriculum-item fade-in"><div class="curriculum-num">1</div><div class="curriculum-text">Fungsi dan Peran Organisasi Advokat</div></div>
+      <div class="curriculum-item fade-in"><div class="curriculum-num">2</div><div class="curriculum-text">Kode Etik Profesi Advokat</div></div>
+      <div class="curriculum-item fade-in"><div class="curriculum-num">3</div><div class="curriculum-text">Hukum Acara Peradilan Agama</div></div>
+      <div class="curriculum-item fade-in"><div class="curriculum-num">4</div><div class="curriculum-text">Sistem Peradilan Indonesia</div></div>
+      <div class="curriculum-item fade-in"><div class="curriculum-num">5</div><div class="curriculum-text">Hukum Acara Perdata</div></div>
+      <div class="curriculum-item fade-in"><div class="curriculum-num">6</div><div class="curriculum-text">Hukum Acara Perdata (Studi Kasus)</div></div>
+      <div class="curriculum-item fade-in"><div class="curriculum-num">7</div><div class="curriculum-text">Penelusuran Hukum dan Dokumentasi Hukum</div></div>
+      <div class="curriculum-item fade-in"><div class="curriculum-num">8</div><div class="curriculum-text">Praktik Acara Peradilan Tata Usaha Negara</div></div>
+      <div class="curriculum-item fade-in"><div class="curriculum-num">9</div><div class="curriculum-text">Upaya Hukum dan Penemuan Hukum</div></div>
+      <div class="curriculum-item fade-in"><div class="curriculum-num">10</div><div class="curriculum-text">Hukum Acara Mahkamah Konstitusi</div></div>
+      <div class="curriculum-item fade-in"><div class="curriculum-num">11</div><div class="curriculum-text">Argumentasi Hukum (Legal Reasoning)</div></div>
+      <div class="curriculum-item fade-in"><div class="curriculum-num">12</div><div class="curriculum-text">Hukum Acara Pengadilan HAM</div></div>
+      <div class="curriculum-item fade-in"><div class="curriculum-num">13</div><div class="curriculum-text">Pendapat Hukum (Legal Opinion) &amp; Legal Due Diligence</div></div>
+      <div class="curriculum-item fade-in"><div class="curriculum-num">14</div><div class="curriculum-text">Hukum Acara Peradilan Hubungan Industrial</div></div>
+      <div class="curriculum-item fade-in"><div class="curriculum-num">15</div><div class="curriculum-text">Organisasi Perusahaan, Merger &amp; Akuisisi</div></div>
+      <div class="curriculum-item fade-in"><div class="curriculum-num">16</div><div class="curriculum-text">Hukum Acara Pengadilan Niaga (Kepailitan)</div></div>
+      <div class="curriculum-item fade-in"><div class="curriculum-num">17</div><div class="curriculum-text">Hukum Acara Pengadilan Niaga (HaKI &amp; PDP) <span class="badge-new">+Baru</span></div></div>
+      <div class="curriculum-item fade-in"><div class="curriculum-num">18</div><div class="curriculum-text">Trilogi Hukum Pidana (KUHP Lama, Penyesuaian &amp; KUHP Baru) <span class="badge-new">+Baru</span></div></div>
+      <div class="curriculum-item fade-in"><div class="curriculum-num">19</div><div class="curriculum-text">Hukum Acara Pidana</div></div>
+      <div class="curriculum-item fade-in"><div class="curriculum-num">20</div><div class="curriculum-text">Teknik Wawancara dengan Klien</div></div>
+      <div class="curriculum-item fade-in"><div class="curriculum-num">21</div><div class="curriculum-text">Hukum Acara Arbitrase dan ADR</div></div>
+      <div class="curriculum-item fade-in"><div class="curriculum-num">22</div><div class="curriculum-text">Perancangan dan Analisa Kontrak</div></div>
+      <div class="curriculum-item fade-in"><div class="curriculum-num">23</div><div class="curriculum-text">Hukum Acara Pengadilan Pajak <span class="badge-new">+Baru</span></div></div>
+      <div class="curriculum-item fade-in"><div class="curriculum-num">24</div><div class="curriculum-text">Hukum Acara Tindak Pidana Korupsi</div></div>
+      <div class="curriculum-item fade-in"><div class="curriculum-num">25</div><div class="curriculum-text">Hukum Acara Persaingan Usaha</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTRUCTORS -->
+<section id="instructors">
+  <div class="section-inner">
+    <div class="section-tag">Pengajar</div>
+    <h2 class="section-title">22 <span class="accent">Praktisi Hukum</span> Berpengalaman</h2>
+    <p class="section-sub">Belajar langsung dari advokat aktif, akademisi, dan pakar hukum terkemuka Indonesia.</p>
+    <div class="instructors-grid">
+      <div class="instructor-card fade-in"><div class="instructor-avatar">GR</div><div class="instructor-name">Gugum Ridho Putra, S.H., M.H.</div></div>
+      <div class="instructor-card fade-in"><div class="instructor-avatar">DR</div><div class="instructor-name">Dharma Rozali Azhar, M.H.</div></div>
+      <div class="instructor-card fade-in"><div class="instructor-avatar">JI</div><div class="instructor-name">Julius Ibrani, S.H.<br/><small style="color:#4152A3;font-size:0.7rem;">Ketua PBHI</small></div></div>
+      <div class="instructor-card fade-in"><div class="instructor-avatar">FT</div><div class="instructor-name">Dr. Fitriana, S.H., M.H.</div></div>
+      <div class="instructor-card fade-in"><div class="instructor-avatar">HV</div><div class="instructor-name">Harvardy</div></div>
+      <div class="instructor-card fade-in"><div class="instructor-avatar">AS</div><div class="instructor-name">Arthur Sanger, S.H., AIIArb</div></div>
+      <div class="instructor-card fade-in"><div class="instructor-avatar">SA</div><div class="instructor-name">Savitri Andriani, S.H., M.Kn</div></div>
+      <div class="instructor-card fade-in"><div class="instructor-avatar">AZ</div><div class="instructor-name">Dr. Azmi Syahputra, S.H., M.H.</div></div>
+      <div class="instructor-card fade-in"><div class="instructor-avatar">IM</div><div class="instructor-name">Irfan Maulana Muharam, S.H.</div></div>
+      <div class="instructor-card fade-in"><div class="instructor-avatar">NR</div><div class="instructor-name">Nur Ridhowati, S.H.</div></div>
+      <div class="instructor-card fade-in"><div class="instructor-avatar">NA</div><div class="instructor-name">Nico Angelo Modulo</div></div>
+      <div class="instructor-card fade-in"><div class="instructor-avatar">YL</div><div class="instructor-name">Yoshua Lamboy</div></div>
+      <div class="instructor-card fade-in"><div class="instructor-avatar">TG</div><div class="instructor-name">Taufik G Nugroho, S.E., M.M., CPTT</div></div>
+      <div class="instructor-card fade-in"><div class="instructor-avatar">DI</div><div class="instructor-name">M. Dzul Ikram, S.H., M.H.</div></div>
+      <div class="instructor-card fade-in"><div class="instructor-avatar">RH</div><div class="instructor-name">Rian Hidayat, S.H., M.H.</div></div>
+      <div class="instructor-card fade-in"><div class="instructor-avatar">NW</div><div class="instructor-name">M. Nuzul Wibawa, M.H.</div></div>
+      <div class="instructor-card fade-in"><div class="instructor-avatar">IR</div><div class="instructor-name">Dr. Indra Rahmatullah, S.H.I., M.H.</div></div>
+      <div class="instructor-card fade-in"><div class="instructor-avatar">MS</div><div class="instructor-name">Dr. Mustolih, S.H.I., M.H., CLA.</div></div>
+      <div class="instructor-card fade-in"><div class="instructor-avatar">AH</div><div class="instructor-name">Dr. M. Ali Hanafiah Selian, S.H., M.H.</div></div>
+      <div class="instructor-card fade-in"><div class="instructor-avatar">AF</div><div class="instructor-name">Dr. Afwan Faizin, M.A.</div></div>
+      <div class="instructor-card fade-in"><div class="instructor-avatar">FK</div><div class="instructor-name">Dr. Fathudin Kalimas, S.H., M.H.</div></div>
+      <div class="instructor-card fade-in"><div class="instructor-avatar">MI</div><div class="instructor-name">Moh. Ikhwan Mufti, S.H.I., M.H.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section id="schedule">
+  <div class="section-inner">
+    <div class="section-tag">Jadwal</div>
+    <h2 class="section-title" style="color:white;">Detail <span style="color:var(--yellow)">Pelaksanaan Program</span></h2>
+    <p class="section-sub">Ikuti PKPA secara online tanpa harus meninggalkan pekerjaan atau aktivitas harianmu.</p>
+    <div class="schedule-grid">
+      <div class="schedule-card fade-in">
+        <div class="schedule-icon">📅</div>
+        <h3>Periode Program</h3>
+        <p>25 Mei 2025 — 23 April 2026</p>
+        <small>1 Batch intensif penuh</small>
+      </div>
+      <div class="schedule-card fade-in fade-in-delay-1">
+        <div class="schedule-icon">💻</div>
+        <h3>Metode Belajar</h3>
+        <p>Online via Zoom Live</p>
+        <small>Rekaman tersedia pasca-sesi</small>
+      </div>
+      <div class="schedule-card fade-in fade-in-delay-2">
+        <div class="schedule-icon">📜</div>
+        <h3>Sertifikasi</h3>
+        <p>Sertifikat Resmi Peradi</p>
+        <small>Diakui untuk ujian advokat nasional</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-inner">
+    <div class="section-tag">Testimoni</div>
+    <h2 class="section-title">Apa Kata <span class="accent">Alumni Kami</span></h2>
+    <p class="section-sub">Pengalaman nyata peserta yang telah menyelesaikan program PKPA bersama kami.</p>
+    <div class="testi-grid">
+      <div class="testi-card fade-in">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Program PKPA yang benar-benar membuka wawasan. Pengajarnya tidak hanya teori — mereka berbagi pengalaman nyata dari kasus yang mereka tangani. Sangat membantu persiapan ujian advokat saya."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">AR</div>
+          <div>
+            <div class="testi-author-name">Ahmad Rizky, S.H.</div>
+            <div class="testi-author-role">Alumni Batch Sebelumnya</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card fade-in fade-in-delay-1">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Fleksibilitas online sangat membantu karena saya masih bekerja. Materi disajikan sistematis dan rekaman bisa diakses kembali. Investasi terbaik untuk karier hukum saya."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">SP</div>
+          <div>
+            <div class="testi-author-name">Sari Putri, S.H.</div>
+            <div class="testi-author-role">Legal Officer, Jakarta</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card fade-in fade-in-delay-2">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Networking yang terbentuk sangat valuable. Bertemu praktisi dan sesama peserta dari berbagai daerah. Kurikulum lengkap dan up-to-date, termasuk KUHP baru dan regulasi terkini."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">BN</div>
+          <div>
+            <div class="testi-author-name">Bayu Nugroho, S.H.I.</div>
+            <div class="testi-author-role">Paralegal, Bandung</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEE -->
+<section id="fee">
+  <div class="section-inner">
+    <div class="section-tag">Investasi</div>
+    <h2 class="section-title">Biaya <span class="accent">Program PKPA</span></h2>
+    <p class="section-sub">Investasi terbaik untuk karier advokatmu. Tersedia harga khusus alumni UIN.</p>
+    <div class="fee-grid">
+      <div class="fee-card fade-in">
+        <div class="fee-card-icon">📝</div>
+        <div class="fee-card-label">Biaya Pendaftaran</div>
+        <div class="fee-price">Rp 500.000</div>
+        <div class="fee-price-note">Dibayarkan saat mendaftar</div>
+        <div class="promo-badge">🔥 20 Pendaftar Pertama: Rp 250.000</div>
+        <div class="fee-divider"></div>
+        <ul class="fee-perks">
+          <li>Konfirmasi slot batch</li>
+          <li>Akses portal peserta</li>
+          <li>Materi pre-class awal</li>
+        </ul>
+      </div>
+      <div class="fee-card featured fade-in fade-in-delay-1">
+        <div class="fee-card-icon">🎓</div>
+        <div class="fee-card-label">Biaya Program — Umum</div>
+        <div class="fee-price">Rp 5.999.000</div>
+        <div class="fee-price-note">Lunas sebelum program dimulai</div>
+        <div class="fee-divider"></div>
+        <ul class="fee-perks">
+          <li>25 sesi live via Zoom</li>
+          <li>Rekaman semua sesi</li>
+          <li>Modul digital lengkap</li>
+          <li>Sertifikat resmi Peradi</li>
+          <li>Personal gift eksklusif</li>
+          <li>Akses alumni network</li>
+        </ul>
+      </div>
+      <div class="fee-card fade-in fade-in-delay-2">
+        <div class="fee-card-icon">🏛️</div>
+        <div class="fee-card-label">Biaya Program — Alumni UIN</div>
+        <div class="fee-price">Rp 4.999.000</div>
+        <div class="fee-price-note">Khusus alumni UIN</div>
+        <div class="fee-divider"></div>
+        <ul class="fee-perks">
+          <li>25 sesi live via Zoom</li>
+          <li>Rekaman semua sesi</li>
+          <li>Modul digital lengkap</li>
+          <li>Sertifikat resmi Peradi</li>
+          <li>Personal gift eksklusif</li>
+          <li>Akses alumni network</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="section-inner">
+    <div class="section-tag">FAQ</div>
+    <h2 class="section-title" style="text-align:center;">Pertanyaan yang <span class="accent">Sering Ditanyakan</span></h2>
+    <p class="section-sub" style="text-align:center; margin-bottom:40px;">Punya pertanyaan lain? Hubungi kami langsung.</p>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q">
+          Apakah PKPA Lex Master Academy diakui secara resmi oleh Peradi?
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            Ya. PKPA yang diselenggarakan oleh Lex Master Academy berafiliasi dan diakui oleh Perhimpunan Advokat Indonesia (Peradi). Sertifikat yang diterbitkan sah digunakan sebagai syarat mengikuti ujian profesi advokat nasional.
+          </div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          Bagaimana format belajarnya? Apakah harus hadir online di jam tertentu?
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            Program dilaksanakan secara online via Zoom. Setiap sesi akan dijadwalkan dan peserta disarankan hadir live untuk interaksi langsung dengan pengajar. Namun, rekaman sesi juga tersedia sehingga kamu bisa mengulang materi kapan saja melalui portal peserta.
+          </div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          Siapa yang bisa mendaftar PKPA ini?
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            PKPA ini terbuka untuk sarjana hukum (S.H., S.H.I., atau gelar hukum setara) yang ingin menempuh jalur advokat tersumpah. Cocok untuk fresh graduate, legal officer, paralegal, asisten advokat, maupun siapa saja yang ingin memperdalam ilmu hukum acara secara komprehensif.
+          </div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          Apa yang dimaksud promo 20 pendaftar pertama?
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            20 peserta pertama yang mendaftar dan melunasi biaya pendaftaran akan mendapatkan diskon 50% pada biaya pendaftaran — dari Rp 500.000 menjadi hanya Rp 250.000. Promo ini berlaku berdasarkan urutan waktu pembayaran dan tidak dapat digabungkan dengan promo lain.
+          </div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          Bagaimana cara menghubungi panitia jika ada pertanyaan lebih lanjut?
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            Kamu bisa menghubungi kami melalui email di <strong>Lexacademy.ind@gmail.com</strong> atau follow dan DM Instagram kami di <strong>@lexmaster.academy</strong>. Tim kami akan merespons secepatnya di jam kerja.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTRATION -->
+<section id="registration">
+  <div class="section-inner">
+    <div class="section-tag">Pendaftaran</div>
+    <h2 class="section-title">Daftar Sekarang &amp; <span class="accent" style="color:var(--yellow);">Amankan Slotmu</span></h2>
+    <p class="section-sub">Kuota terbatas. Isi formulir di bawah untuk memulai perjalananmu menjadi advokat tersumpah.</p>
+    <div class="reg-inner">
+      <form class="form-card" id="regForm" novalidate>
+        <div class="form-group">
+          <label for="name">Nama Lengkap (beserta gelar) *</label>
+          <input type="text" id="name" class="form-control" placeholder="contoh: Ahmad Rizky, S.H." />
+          <div class="error-msg" id="nameError">Nama lengkap wajib diisi.</div>
+        </div>
+        <div class="form-group">
+          <label for="email">Alamat Email Aktif *</label>
+          <input type="email" id="email" class="form-control" placeholder="email@contoh.com" />
+          <div class="error-msg" id="emailError">Masukkan alamat email yang valid.</div>
+        </div>
+        <div class="form-group">
+          <label for="phone">Nomor WhatsApp *</label>
+          <input type="tel" id="phone" class="form-control" placeholder="08xxxxxxxxxx" />
+          <div class="error-msg" id="phoneError">Nomor WhatsApp wajib diisi.</div>
+        </div>
+        <div class="form-group">
+          <label for="category">Kategori Pendaftar *</label>
+          <select id="category" class="form-control">
+            <option value="">— Pilih kategori —</option>
+            <option value="umum">Umum</option>
+            <option value="alumni_uin">Alumni UIN</option>
+          </select>
+          <div class="error-msg" id="categoryError">Pilih kategori pendaftar.</div>
+        </div>
+
+        <div class="price-preview" id="pricePreview">
+          <h4>Rincian Biaya</h4>
+          <div class="price-row"><span>Biaya Pendaftaran</span><span>Rp 500.000</span></div>
+          <div class="price-row"><span id="programLabel">Biaya Program</span><span id="programPrice">—</span></div>
+          <div class="price-row total"><span>Total Investasi</span><span id="totalPrice">—</span></div>
+        </div>
+
+        <button type="submit" class="btn-submit">Kirim Pendaftaran →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">Lex<span>Master</span> Academy</div>
+        <p>Pendidikan Khusus Profesi Advokat (PKPA) resmi berafiliasi Peradi. Mencetak advokat tersumpah yang kompeten, berintegritas, dan siap berkarier.</p>
+        <div class="footer-social">
+          <a href="https://instagram.com/lexmaster.academy" class="social-btn" target="_blank">📷 Instagram</a>
+          <a href="mailto:Lexacademy.ind@gmail.com" class="social-btn">✉️ Email</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Program</h4>
+        <ul>
+          <li><a href="#why">Keunggulan</a></li>
+          <li><a href="#curriculum">Kurikulum</a></li>
+          <li><a href="#instructors">Pengajar</a></li>
+          <li><a href="#schedule">Jadwal</a></li>
+          <li><a href="#fee">Biaya Program</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Kontak</h4>
+        <ul>
+          <li><a href="mailto:Lexacademy.ind@gmail.com">Lexacademy.ind@gmail.com</a></li>
+          <li><a href="https://instagram.com/lexmaster.academy" target="_blank">@lexmaster.academy</a></li>
+          <li><a href="https://lexacademy.id" target="_blank">lexacademy.id</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Lex Master Academy. Seluruh hak dilindungi.</p>
+      <p>Terdaftar &amp; berafiliasi resmi dengan Peradi</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Urgency bar + navbar offset
+  const urgencyBar = document.getElementById('urgency-bar');
+  const navbar = document.getElementById('navbar');
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) {
+      urgencyBar.style.transform = 'translateY(-100%)';
+      navbar.classList.add('bar-hidden');
+    } else {
+      urgencyBar.style.transform = 'translateY(0)';
+      navbar.classList.remove('bar-hidden');
+    }
+  });
+
+  // Mobile drawer
+  const hamburger = document.getElementById('hamburger');
+  const overlay = document.getElementById('overlay');
+  const drawer = document.getElementById('drawer');
+  const drawerClose = document.getElementById('drawerClose');
+
+  function openDrawer() {
+    hamburger.classList.add('open');
+    overlay.classList.add('open');
+    drawer.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeDrawer() {
+    hamburger.classList.remove('open');
+    overlay.classList.remove('open');
+    drawer.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  hamburger.addEventListener('click', openDrawer);
+  overlay.addEventListener('click', closeDrawer);
+  drawerClose.addEventListener('click', closeDrawer);
+  document.querySelectorAll('.drawer-link').forEach(l => l.addEventListener('click', closeDrawer));
+
+  // Countdown timer — target: 25 Mei 2025
+  const targetDate = new Date('2025-05-25T00:00:00');
+  function updateCountdown() {
+    const now = new Date();
+    const diff = targetDate - now;
+    if (diff <= 0) {
+      ['days','hours','minutes','seconds'].forEach(id => document.getElementById(id).textContent = '00');
+      return;
+    }
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    document.getElementById('days').textContent = String(d).padStart(2, '0');
+    document.getElementById('hours').textContent = String(h).padStart(2, '0');
+    document.getElementById('minutes').textContent = String(m).padStart(2, '0');
+    document.getElementById('seconds').textContent = String(s).padStart(2, '0');
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // Price preview
+  const categorySelect = document.getElementById('category');
+  const pricePreview = document.getElementById('pricePreview');
+  const prices = {
+    umum: { label: 'Biaya Program (Umum)', amount: 5999000 },
+    alumni_uin: { label: 'Biaya Program (Alumni UIN)', amount: 4999000 }
+  };
+  function formatRp(n) { return 'Rp ' + n.toLocaleString('id-ID'); }
+
+  categorySelect.addEventListener('change', () => {
+    const val = categorySelect.value;
+    if (val && prices[val]) {
+      pricePreview.style.display = 'block';
+      document.getElementById('programLabel').textContent = prices[val].label;
+      document.getElementById('programPrice').textContent = formatRp(prices[val].amount);
+      document.getElementById('totalPrice').textContent = formatRp(500000 + prices[val].amount);
+    } else {
+      pricePreview.style.display = 'none';
+    }
+  });
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.parentElement;
+      const answer = item.querySelector('.faq-a');
+      const isOpen = item.classList.contains('open');
+
+      document.querySelectorAll('.faq-item.open').forEach(openItem => {
+        openItem.classList.remove('open');
+        openItem.querySelector('.faq-a').style.maxHeight = '0';
+      });
+
+      if (!isOpen) {
+        item.classList.add('open');
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+      }
+    });
+  });
+
+  // Form validation
+  document.getElementById('regForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    let valid = true;
+
+    const fields = [
+      { el: document.getElementById('name'), errId: 'nameError', check: v => v.trim().length > 0 },
+      { el: document.getElementById('email'), errId: 'emailError', check: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) },
+      { el: document.getElementById('phone'), errId: 'phoneError', check: v => v.trim().length > 0 },
+      { el: document.getElementById('category'), errId: 'categoryError', check: v => v !== '' }
+    ];
+
+    fields.forEach(({ el, errId, check }) => {
+      const errEl = document.getElementById(errId);
+      if (!check(el.value)) {
+        errEl.style.display = 'block';
+        el.style.borderColor = '#f87171';
+        valid = false;
+      } else {
+        errEl.style.display = 'none';
+        el.style.borderColor = '';
+      }
+    });
+
+    if (valid) {
+      const btn = this.querySelector('.btn-submit');
+      btn.textContent = '✓ Pendaftaran Terkirim!';
+      btn.style.background = '#22c55e';
+      btn.style.color = 'white';
+      btn.disabled = true;
+    }
+  });
+
+  // Scroll fade-in
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
